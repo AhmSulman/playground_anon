@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="playground_anon.Pages.ProfilePage"
+             Title="Profile"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="20">
+
+            <!-- User Selection -->
+            <Frame BorderColor="#DDD" CornerRadius="10" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Select Profile" FontSize="16" FontAttributes="Bold" />
+                    <Picker x:Name="ProfilePicker" Title="Choose a user" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Profile Card -->
+            <Frame BorderColor="#512BD4" CornerRadius="15" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <!-- Avatar -->
+                    <Frame CornerRadius="50" HasShadow="True" Padding="0" IsClippedToBounds="True" WidthRequest="100" HeightRequest="100" HorizontalOptions="Center">
+                        <BoxView Color="{Binding CurrentUser.Avatar, Converter={StaticResource ColorConverter}}" />
+                    </Frame>
+
+                    <!-- Username -->
+                    <Label Text="{Binding CurrentUser.Username}" FontSize="24" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+
+                    <!-- Stats -->
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Frame BackgroundColor="#F0F0F0" CornerRadius="10" Padding="10" HasShadow="False">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding CurrentUser.FollowersCount}" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                <Label Text="Followers" FontSize="12" HorizontalTextAlignment="Center" TextColor="#666" />
+                            </VerticalStackLayout>
+                        </Frame>
+                        <Frame Grid.Column="1" BackgroundColor="#F0F0F0" CornerRadius="10" Padding="10" HasShadow="False">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding CurrentUser.QuestionsCount}" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                <Label Text="Questions" FontSize="12" HorizontalTextAlignment="Center" TextColor="#666" />
+                            </VerticalStackLayout>
+                        </Frame>
+                        <Frame Grid.Column="2" BackgroundColor="#F0F0F0" CornerRadius="10" Padding="10" HasShadow="False">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding UserAnswers.Count}" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                <Label Text="Answers" FontSize="12" HorizontalTextAlignment="Center" TextColor="#666" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </Grid>
+
+                    <!-- Bio -->
+                    <Label Text="{Binding CurrentUser.Bio}" FontSize="14" HorizontalTextAlignment="Center" />
+
+                    <!-- Link -->
+                    <Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="10" BackgroundColor="White">
+                        <StackLayout Spacing="5">
+                            <Label Text="Your Link" FontSize="12" FontAttributes="Bold" TextColor="#666" />
+                            <Label Text="{Binding CurrentUser.UniqueLink}" FontSize="12" TextColor="#512BD4" />
+                        </StackLayout>
+                    </Frame>
+
+                    <!-- Edit Bio -->
+                    <Editor x:Name="BioEditEntry" Placeholder="Update your bio..." MinimumHeightRequest="60" />
+                    <Button Text="Update Profile" Clicked="OnUpdateProfileClicked" BackgroundColor="#512BD4" TextColor="White" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Answers Section -->
+            <Frame BorderColor="#DDD" CornerRadius="10" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Your Answers" FontSize="16" FontAttributes="Bold" />
+                    <CollectionView ItemsSource="{Binding UserAnswers}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame BorderColor="#4ECDC4" CornerRadius="10" Padding="15" Margin="0,5">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Label Text="{Binding Question.Text}" FontSize="12" FontAttributes="Bold" />
+                                        <BoxView Color="#E0E0E0" HeightRequest="1" />
+                                        <Label Text="{Binding Text}" FontSize="11" />
+                                        <StackLayout Orientation="Horizontal" Spacing="10">
+                                            <Label Text="{Binding LikesCount, StringFormat='❤️ {0}'}" FontSize="11" TextColor="#FF6B6B" />
+                                            <Label Text="{Binding CreatedAt, StringFormat='Answered: {0:dd MMM}'}" FontSize="11" TextColor="#999" />
+                                        </StackLayout>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Label Text="No answers yet" IsVisible="{Binding UserAnswers.Count, Converter={StaticResource IsZeroConverter}}"
+                           HorizontalTextAlignment="Center" TextColor="#999" Padding="20" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Loading -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

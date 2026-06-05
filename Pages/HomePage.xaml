@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="playground_anon.Pages.HomePage"
+             Title="Playground Anon"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+
+        <!-- User Status -->
+        <StackLayout Padding="0,10" Spacing="10">
+            <Label Text="Welcome to Playground Anon" FontSize="24" FontAttributes="Bold" />
+            <Label Text="Anonymous Q&amp;A Platform" FontSize="14" TextColor="#666" />
+        </StackLayout>
+
+        <!-- Main Content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="15" Padding="0,10">
+
+                <!-- Create User Section -->
+                <Frame BorderColor="#DDD" CornerRadius="10" HasShadow="True" Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Create Your Profile" FontSize="18" FontAttributes="Bold" />
+                        <Entry x:Name="UsernameEntry" Placeholder="Username" />
+                        <Editor x:Name="BioEntry" Placeholder="Bio" MinimumHeightRequest="60" />
+                        <Button Text="Create Profile" Clicked="OnCreateUserClicked" BackgroundColor="#512BD4" TextColor="White" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Users List Section -->
+                <Frame BorderColor="#DDD" CornerRadius="10" HasShadow="True" Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Users" FontSize="18" FontAttributes="Bold" />
+                        <CollectionView x:Name="UsersCollectionView" SelectionMode="Single" SelectionChangedCommand="{Binding UserSelectedCommand}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackLayout Padding="10" Spacing="5" BackgroundColor="White" Margin="0,5">
+                                        <Label Text="{Binding Username}" FontSize="16" FontAttributes="Bold" />
+                                        <Label Text="{Binding Bio}" FontSize="12" TextColor="#666" LineBreakMode="TailTruncation" />
+                                        <StackLayout Orientation="Horizontal" Spacing="20">
+                                            <Label Text="{Binding FollowersCount, StringFormat='Followers: {0}'}" FontSize="11" TextColor="#999" />
+                                            <Label Text="{Binding QuestionsCount, StringFormat='Questions: {0}'}" FontSize="11" TextColor="#999" />
+                                        </StackLayout>
+                                    </StackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- About Section -->
+                <Frame BorderColor="#DDD" CornerRadius="10" HasShadow="True" Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="About Playground Anon" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="• Send anonymous questions to users&#10;• Get answers to your questions&#10;• Like and engage with answers&#10;• Follow your favorite users&#10;• Sync data between devices" FontSize="12" LineHeight="1.5" />
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" Grid.Row="1" />
+    </Grid>
+</ContentPage>

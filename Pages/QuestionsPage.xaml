@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="playground_anon.Pages.QuestionsPage"
+             Title="Inbox"
+             BackgroundColor="#F5F5F5">
+
+    <VerticalStackLayout Spacing="10" Padding="15">
+
+        <!-- User Selection -->
+        <VerticalStackLayout Spacing="5">
+            <Label Text="Select user to view questions:" FontSize="14" FontAttributes="Bold" />
+            <Picker x:Name="UserPicker" Title="Choose a user" />
+        </VerticalStackLayout>
+
+        <!-- Unanswered Questions -->
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Unanswered Questions" FontSize="16" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding UnansweredQuestions}" SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#DDD" CornerRadius="10" Padding="15" Margin="0,5" HasShadow="True">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{Binding Text}" FontSize="14" FontAttributes="Bold" />
+                                <Label Text="{Binding CreatedAt, StringFormat='Asked: {0:dd MMM yyyy HH:mm}'}" FontSize="11" TextColor="#999" />
+                                <Editor x:Name="AnswerEntry" Placeholder="Type your answer..." MinimumHeightRequest="60" />
+                                <Button Text="Answer" Clicked="OnAnswerClicked" BackgroundColor="#512BD4" TextColor="White" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <!-- Answered Questions -->
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Answered Questions" FontSize="16" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding AnsweredQuestions}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#4ECDC4" CornerRadius="10" Padding="15" Margin="0,5" HasShadow="True">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{Binding Text}" FontSize="14" FontAttributes="Bold" />
+                                <BoxView Color="#E0E0E0" HeightRequest="1" />
+                                <Label Text="{Binding Answer.Text}" FontSize="12" />
+                                <Label Text="{Binding Answer.LikesCount, StringFormat='❤️ {0} likes'}" FontSize="11" TextColor="#FF6B6B" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <!-- Loading -->
+        <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+    </VerticalStackLayout>
+</ContentPage>

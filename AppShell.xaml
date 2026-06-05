@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="playground_anon.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:playground_anon"
+    Title="Playground Anon"
+    BackgroundColor="#F5F5F5">
+
+    <TabBar>
+        <ShellContent Title="Home" Route="home" ContentTemplate="{DataTemplate local:Pages.HomePage}" />
+        <ShellContent Title="Inbox" Route="questions" ContentTemplate="{DataTemplate local:Pages.QuestionsPage}" />
+        <ShellContent Title="Profile" Route="profile" ContentTemplate="{DataTemplate local:Pages.ProfilePage}" />
+        <ShellContent Title="Sync" Route="sync" ContentTemplate="{DataTemplate local:Pages.SyncPage}" />
+    </TabBar>
+
+</Shell>

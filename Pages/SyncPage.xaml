@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="playground_anon.Pages.SyncPage"
+             Title="Sync &amp; Backup"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="20">
+
+            <!-- Backup Section -->
+            <Frame BorderColor="#512BD4" CornerRadius="10" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Backup Your Data" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Export all your data to a file that can be backed up or transferred to another device." FontSize="12" TextColor="#666" />
+                    <Button Text="Export Data" Clicked="OnExportClicked" BackgroundColor="#4ECDC4" TextColor="White" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Restore Section -->
+            <Frame BorderColor="#FF6B6B" CornerRadius="10" Padding="20" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Restore Your Data" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Import a backup file to restore your data on this device." FontSize="12" TextColor="#666" />
+                    <Button Text="Import Data" Clicked="OnImportClicked" BackgroundColor="#FF6B6B" TextColor="White" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Available Backups -->
+            <Frame BorderColor="#DDD" CornerRadius="10" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Available Backups" FontSize="16" FontAttributes="Bold" />
+                    <CollectionView x:Name="BackupsCollectionView" SelectionMode="Single">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame BorderColor="#E0E0E0" CornerRadius="10" Padding="15" Margin="0,5">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Label Text="{Binding ., Converter={StaticResource FileNameConverter}}" FontSize="13" FontAttributes="Bold" />
+                                        <StackLayout Orientation="Horizontal" Spacing="10">
+                                            <Button Text="Restore" Clicked="OnRestoreClicked" BackgroundColor="#45B7D1" TextColor="White" Padding="10,5" FontSize="12" />
+                                            <Button Text="Delete" Clicked="OnDeleteBackupClicked" BackgroundColor="#FF6B6B" TextColor="White" Padding="10,5" FontSize="12" />
+                                        </StackLayout>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Label Text="No backups yet" x:Name="NoBackupsLabel" HorizontalTextAlignment="Center" TextColor="#999" Padding="20" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Info Section -->
+            <Frame BorderColor="#DDD" CornerRadius="10" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📱 How to Sync Between Devices" FontSize="14" FontAttributes="Bold" />
+                    <Label Text="1. On your primary device, tap 'Export Data'&#10;2. Share or transfer the backup file&#10;3. On your other device, tap 'Import Data'&#10;4. Select the backup file to restore" FontSize="12" LineHeight="1.5" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Loading -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
